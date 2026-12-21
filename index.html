@@ -114,7 +114,7 @@ $("#sub").textContent=`${SCHOOL} · ${YEAR}`;
 
 onSnapshot(collection(db,"candidates"),s=>{cands=s.docs.map(d=>({id:d.id,...d.data()}));route(true)});
 onSnapshot(doc(db,"config","election"),s=>{cfg=s.data()||{};route(true)});
-onAuthStateChanged(auth,u=>{user=u;route()});
+onAuthStateChanged(auth,u=>{user=u;route(true)});
 addEventListener("hashchange",()=>route());
 
 function route(soft){
@@ -183,35 +183,50 @@ function live(){
 }
 /* ---------- ADMIN ---------- */
 function admin(){
-  app.dataset.v="";
-  if(!user)return app.innerHTML=`<div class="card" style="max-width:400px;margin:6vh auto"><h2>Masuk panitia</h2>
-  <p><input id="em" type="email" placeholder="Email"></p><p><input id="pw" type="password" placeholder="Kata sandi"></p>
-  <p class="err" id="m"></p><button id="lg" style="width:100%">Masuk</button></div>`,
-  $("#lg").onclick=()=>signInWithEmailAndPassword(auth,$("#em").value,$("#pw").value).catch(()=>$("#m").textContent="Email atau kata sandi salah.");
-  app.innerHTML=`<div class="row"><h2>Panel panitia</h2><button class="alt" id="out">Keluar</button></div>
-  ${["osis","mpk"].map(e=>`<div class="card"><div class="row"><h3>${NAME[e]}</h3>
-   <span>${total(e)} suara · ${cfg[e]==="open"?"DIBUKA":"DITUTUP"}</span>
-   <button data-t="${e}">${cfg[e]==="open"?"Tutup pemilihan":"Buka pemilihan"}</button>
-   <button class="alt" data-live="${e}">Buka live view</button></div>
-   <table>${list(e).map(c=>`<tr><td>${c.number}</td><td>${esc(c.name)}</td><td>${c.votes||0}</td><td><button class="alt" data-del="${c.id}">Hapus</button></td></tr>`).join("")}</table>
-   <div class="row" style="margin-top:12px"><input id="n${e}" type="number" placeholder="No." style="max-width:80px"><input id="a${e}" placeholder="Nama kandidat"><input id="v${e}" placeholder="Visi singkat"><button data-add="${e}">Tambah</button></div></div>`).join("")}
-  <div class="card"><h3>Impor ID pemilih</h3><p class="mut">Pilih file id-osis-1000.csv dan/atau id-mpk-150.csv. Lakukan sekali saja.</p>
-  <input type="file" id="f" accept=".csv" multiple><p id="im" class="mut"></p></div>`;
-  $("#out").onclick=()=>signOut(auth);
-  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>setDoc(doc(db,"config","election"),{[b.dataset.t]:cfg[b.dataset.t]==="open"?"closed":"open"},{merge:true}));
-  app.querySelectorAll("[data-live]").forEach(b=>b.onclick=()=>open("#live-"+b.dataset.live,"_blank"));
-  app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>confirm("Hapus kandidat ini?")&&deleteDoc(doc(db,"candidates",b.dataset.del)));
-  app.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const e=b.dataset.add,n=+$("#n"+e).value,a=$("#a"+e).value.trim();
-    if(n&&a)addDoc(collection(db,"candidates"),{election:e,number:n,name:a,vision:$("#v"+e).value.trim(),votes:0})});
-  $("#f").onchange=async ev=>{
-    for(const f of ev.target.files){
-      const ids=[...(await f.text()).matchAll(/(OSIS|MPK)-[A-Z0-9]{6}/g)].map(x=>x[0]);if(!ids.length)continue;
-      const e=ids[0].startsWith("OSIS")?"osis":"mpk";
-      for(let i=0;i<ids.length;i+=400){const b=writeBatch(db);ids.slice(i,i+400).forEach(id=>b.set(doc(db,"voters",id),{used:false}));await b.commit();$("#im").textContent=`${e.toUpperCase()}: ${Math.min(i+400,ids.length)}/${ids.length} ID terunggah...`}
-      await setDoc(doc(db,"config","election"),{["total_"+e]:ids.length},{merge:true});
-      $("#im").textContent=`Selesai: ${ids.length} ID ${e.toUpperCase()} diunggah.`;
+  const key="admin-"+(user?"in":"out");
+  if(app.dataset.v!==key){
+    app.dataset.v=key;
+    if(!user){
+      app.innerHTML=`<div class="card" style="max-width:400px;margin:6vh auto"><h2>Masuk panitia</h2>
+      <p><input id="em" type="email" placeholder="Email" autocomplete="username"></p><p><input id="pw" type="password" placeholder="Kata sandi" autocomplete="current-password"></p>
+      <p class="err" id="m"></p><button id="lg" style="width:100%">Masuk</button></div>`;
+      const lg=()=>signInWithEmailAndPassword(auth,$("#em").value,$("#pw").value).catch(()=>$("#m").textContent="Email atau kata sandi salah.");
+      $("#lg").onclick=lg;$("#pw").onkeydown=e=>e.key==="Enter"&&lg();
+      return;
     }
-  };
+    app.innerHTML=`<div class="row"><h2>Panel panitia</h2><button class="alt" id="out">Keluar</button></div>
+    ${["osis","mpk"].map(e=>`<div class="card"><div class="row"><h3>${NAME[e]}</h3><span id="st${e}"></span>
+      <button id="tg${e}"></button><button class="alt" id="lv${e}">Buka live view</button></div>
+      <table id="tb${e}"></table>
+      <div class="row" style="margin-top:12px"><input id="n${e}" type="number" placeholder="No." style="max-width:80px"><input id="a${e}" placeholder="Nama kandidat"><input id="v${e}" placeholder="Visi singkat"><button id="ad${e}">Tambah</button></div></div>`).join("")}
+    <div class="card"><h3>Impor ID pemilih</h3><p class="mut">Pilih file id-osis-1000.csv dan/atau id-mpk-150.csv. Lakukan sekali saja.</p>
+    <input type="file" id="f" accept=".csv" multiple><p id="im" class="mut"></p></div>`;
+    $("#out").onclick=()=>signOut(auth);
+    for(const e of ["osis","mpk"]){
+      $("#tg"+e).onclick=()=>setDoc(doc(db,"config","election"),{[e]:cfg[e]==="open"?"closed":"open"},{merge:true});
+      $("#lv"+e).onclick=()=>open("#live-"+e,"_blank");
+      $("#ad"+e).onclick=async()=>{const n=+$("#n"+e).value,a=$("#a"+e).value.trim();
+        if(!n||!a)return;
+        await addDoc(collection(db,"candidates"),{election:e,number:n,name:a,vision:$("#v"+e).value.trim(),votes:0});
+        $("#n"+e).value=$("#a"+e).value=$("#v"+e).value=""};
+    }
+    $("#f").onchange=async ev=>{
+      for(const f of ev.target.files){
+        const ids=[...(await f.text()).matchAll(/(OSIS|MPK)-[A-Z0-9]{6}/g)].map(x=>x[0]);if(!ids.length)continue;
+        const e=ids[0].startsWith("OSIS")?"osis":"mpk";
+        for(let i=0;i<ids.length;i+=400){const b=writeBatch(db);ids.slice(i,i+400).forEach(id=>b.set(doc(db,"voters",id),{used:false}));await b.commit();$("#im").textContent=`${e.toUpperCase()}: ${Math.min(i+400,ids.length)}/${ids.length} ID terunggah...`}
+        await setDoc(doc(db,"config","election"),{["total_"+e]:ids.length},{merge:true});
+        $("#im").textContent=`Selesai: ${ids.length} ID ${e.toUpperCase()} diunggah.`;
+      }
+    };
+  }
+  if(!user)return;
+  for(const e of ["osis","mpk"]){
+    $("#st"+e).textContent=`${total(e)} suara · ${cfg[e]==="open"?"DIBUKA":"DITUTUP"}`;
+    $("#tg"+e).textContent=cfg[e]==="open"?"Tutup pemilihan":"Buka pemilihan";
+    $("#tb"+e).innerHTML=list(e).map(c=>`<tr><td>${c.number}</td><td>${esc(c.name)}</td><td>${c.votes||0}</td><td><button class="alt" data-del="${c.id}">Hapus</button></td></tr>`).join("");
+    $("#tb"+e).querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>confirm("Hapus kandidat ini?")&&deleteDoc(doc(db,"candidates",b.dataset.del)));
+  }
 }
 route();
 </script>
