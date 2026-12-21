@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemilihan Ketua OSIS &amp; MPK</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1330;--red:#e0243b;--gold:#f5b81c;--paper:#fbf6ea;--ink:#16203f;--line:#e3dac3;--ok:#1f7a4d}
+*{box-sizing:border-box}
+body{margin:0;color:#fff;font:16px/1.5 Figtree,system-ui,sans-serif;min-height:100vh;
+background:radial-gradient(900px 500px at 85% -10%,#2f43a355,transparent),radial-gradient(700px 400px at -10% 110%,#e0243b38,transparent),repeating-linear-gradient(135deg,#ffffff07 0 2px,transparent 2px 22px),var(--navy)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.05}
+header{display:flex;align-items:center;gap:16px;padding:18px 32px;position:relative;border-bottom:1px solid #ffffff1f}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:5px;background:linear-gradient(90deg,var(--red) 0 34%,var(--gold) 34% 67%,#fff 67%)}
+header h1{font-size:22px}#sub{color:#aeb8d9}
+.logo{width:56px;height:56px;border:2px dashed var(--gold);color:var(--gold);border-radius:50%;display:grid;place-items:center;font-size:11px;overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:cover}
+main{max-width:1040px;margin:0 auto;padding:28px 24px 48px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;min-height:64vh}
+.pill{display:inline-block;border:1.5px solid var(--gold);color:var(--gold);padding:4px 14px;border-radius:99px;font-weight:600;font-size:14px}
+.big{font-size:clamp(42px,6.4vw,88px);font-weight:800;margin:18px 0}
+.hl p{font-size:19px;color:#c9d1ec;max-width:30em}
+.ticket{background:var(--paper);color:var(--ink);border-radius:10px;box-shadow:0 30px 70px #0009;transform:rotate(1.4deg)}
+.tk-top{background:var(--red);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;gap:12px;border-radius:10px 10px 0 0;position:relative}
+.tk-top b{font:800 20px Fraunces,serif;letter-spacing:.04em}
+.tk-top::before,.tk-top::after{content:"";position:absolute;bottom:-13px;width:26px;height:26px;border-radius:50%;background:var(--navy)}
+.tk-top::before{left:-13px}.tk-top::after{right:-13px}
+.tk-body{padding:30px 26px 26px;border-top:2.5px dashed var(--line);margin-top:0}
+.tk-body label{font-weight:600;display:block;margin-bottom:8px}
+.card{background:var(--paper);color:var(--ink);border-radius:10px;padding:22px;margin-bottom:18px;box-shadow:0 14px 40px #0006}
+input,select{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:6px;padding:11px 13px;width:100%}
+button{font:inherit;font-weight:700;border:0;border-radius:6px;padding:12px 20px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 4px 0 #9b1527;transition:transform .1s,box-shadow .1s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #9b1527}
+button.alt{background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none}
+button:disabled{opacity:.6}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.idin{font:700 30px Fraunces,serif;letter-spacing:.1em;text-align:center;text-transform:uppercase}
+.err{color:var(--red);font-weight:600;min-height:1.6em}
+.ticket button{width:100%}
+.big2{font-size:clamp(32px,4.5vw,56px);margin-bottom:6px}
+.mut{color:#9aa6c9}.card .mut{color:#6b7392}.ok{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin:22px 0}
+.cand{padding:0;text-align:left;background:var(--paper);color:var(--ink);overflow:hidden;border-radius:10px;box-shadow:0 12px 0 #0004,0 20px 40px #0006;transition:transform .2s}
+.cand:hover,.cand:focus-visible{transform:translateY(-8px) rotate(-.8deg)}
+.cand .top{background:var(--red);display:flex;justify-content:space-between;align-items:flex-end;padding:16px 18px 0;overflow:hidden}
+.cand .num{font:800 120px/.8 Fraunces,serif;color:#fff;margin-bottom:-8px}
+.av{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#3a2a00;display:grid;place-items:center;font:800 30px Fraunces,serif;margin-bottom:14px}
+.cand .bd{padding:20px 18px}.cand h3{font-size:24px}.cand p{color:#4a5273;margin:8px 0 0}
+.cta{display:inline-block;margin-top:16px;background:var(--navy);color:#fff;padding:8px 16px;border-radius:99px;font-weight:700}
+.modal{position:fixed;inset:0;background:#050a1cdd;backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px}
+.modal>div{background:var(--paper);color:var(--ink);padding:30px;border-radius:10px;max-width:420px;text-align:center}
+.modal .num{font:800 96px/1 Fraunces,serif;color:var(--red)}
+.modal .mut{margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.row>input{flex:1;min-width:120px}
+.done{max-width:480px;margin:8vh auto;text-align:center}
+.stamp{display:inline-block;border:5px solid var(--ok);color:var(--ok);font:800 34px Fraunces,serif;padding:6px 20px;border-radius:8px;transform:rotate(-7deg);margin-bottom:18px;animation:st .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes st{from{transform:rotate(-7deg) scale(3);opacity:0}}
+table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 6px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:32px}.ticket{transform:none}header{padding:14px 18px}}
+/* LIVE */
+body.live{overflow:auto}
+.live main{max-width:none;padding:3vh 4vw}
+.live header h1{font-size:1.6vw}.live #sub{font-size:1.1vw}.live .logo{width:4vw;height:4vw}
+.live main h1{font-size:2.6vw;color:#aeb8d9;font-family:Figtree;font-weight:600}.lvs{font-size:6vw;font-weight:800}
+.lvtop{display:flex;justify-content:space-between;align-items:flex-end;gap:2vw;margin-bottom:2vh}
+.tot{text-align:right}.tot b{display:block;font:800 7vw/1 Fraunces,serif;color:var(--gold)}
+.dot{display:inline-block;width:1.1vw;height:1.1vw;border-radius:50%;background:var(--red);margin-right:.8vw;animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.2}}
+.bar{display:grid;grid-template-columns:8vw 1fr 15vw;align-items:center;gap:2vw;margin:1.6vh 0;padding:1.6vh 2vw 1.6vh 1.4vw;background:#ffffff0f;border-left:.9vw solid var(--red);border-radius:6px}
+.bar.lead{border-color:var(--gold);background:#f5b81c1f}
+.bar .n{font:800 6.5vw/1 Fraunces,serif}.bar.lead .n{color:var(--gold)}
+.nm{font-size:2.6vw;font-weight:600;display:flex;gap:1vw;align-items:center}
+.badge{background:var(--gold);color:#241a00;font-size:1.2vw;padding:.3vh .9vw;border-radius:99px;font-weight:700}
+.track{height:3vh;background:#ffffff1a;border-radius:99px;margin-top:1.2vh;overflow:hidden}
+.fill{height:100%;background:var(--red);border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.lead .fill{background:linear-gradient(90deg,var(--red),var(--gold))}
+.bar .v{text-align:right;font:800 4.8vw Fraunces,serif}.bar .v small{display:block;font:600 1.5vw Figtree;color:#aeb8d9}
+.stat{font-size:1.5vw;color:#aeb8d9}.stat a{color:inherit}
+@media(prefers-reduced-motion:reduce){.fill,.dot,.stamp{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" id="logo">LOGO</div>
+  <div><h1 id="ttl">Pemilihan Ketua OSIS &amp; MPK</h1><div id="sub"></div></div>
+</header>
+<main id="app"></main>
+
+<script type="module">
+/* ====== PENGATURAN: isi bagian ini ====== */
+const SCHOOL = "SMAN 14 SURABAYA";          // nama sekolah
+const LOGO   = "";                            // isi path logo, mis. "logo.png"
+const YEAR   = "2027/2028";
+const firebaseConfig = {                      // dari Firebase Console > Project settings
+  apiKey:"AIzaSyDTV_sGY0GcTxnvvUcuzUdReGgXfuFkHOA", authDomain:"pemilos-pemika.firebaseapp.com", projectId:"pemilos-pemika",
+  storageBucket:"pemilos-pemika.firebasestorage.app", messagingSenderId:"90629945368", appId:"1:90629945368:web:7133f036d87a66e06deb6d"
+};
+/* ======================================== */
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,addDoc,onSnapshot,runTransaction,increment,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const db=getFirestore(initializeApp(firebaseConfig)),auth=getAuth();
+const $=s=>document.querySelector(s),app=$("#app");
+const NAME={osis:"Ketua OSIS",mpk:"Ketua MPK"};
+let cands=[],cfg={},user=null,liveSel="osis";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const list=e=>cands.filter(c=>c.election===e).sort((a,b)=>a.number-b.number);
+const total=e=>list(e).reduce((s,c)=>s+(c.votes||0),0);
+
+if(LOGO)$("#logo").innerHTML=`<img src="${LOGO}" alt="Logo">`;
+$("#sub").textContent=`${SCHOOL} · ${YEAR}`;
+
+onSnapshot(collection(db,"candidates"),s=>{cands=s.docs.map(d=>({id:d.id,...d.data()}));route(true)});
+onSnapshot(doc(db,"config","election"),s=>{cfg=s.data()||{};route(true)});
+onAuthStateChanged(auth,u=>{user=u;route()});
+addEventListener("hashchange",()=>route());
+
+function route(soft){
+  const h=location.hash;
+  document.body.classList.toggle("live",h.startsWith("#live"));
+  if(h.startsWith("#live")){liveSel=h.includes("mpk")?"mpk":"osis";return live()}
+  if(h==="#admin")return admin();
+  if(!soft||!app.dataset.v)voteHome();
+}
+/* ---------- PEMUNGUTAN SUARA ---------- */
+function voteHome(msg=""){
+  app.dataset.v="1";
+  app.innerHTML=`<section class="hero"><div class="hl"><span class="pill">Pemilu sekolah ${YEAR}</span><h2 class="big">Satu suara,<br>satu masa depan.</h2><p>Pilih Ketua OSIS dan Ketua MPK pilihanmu. Rahasia, cepat, dan hanya bisa sekali.</p></div>
+  <div class="ticket"><div class="tk-top"><b>SURAT SUARA</b><span>${SCHOOL}</span></div><div class="tk-body"><label for="code">Masukkan ID pemilih dari panitia</label>
+  <input class="idin" id="code" placeholder="OSIS-XXXXXX" autocomplete="off" autofocus><p class="err" id="msg">${msg}</p><button id="go">Masuk bilik suara</button></div></div></section>`;
+  const go=async()=>{
+    const code=$("#code").value.trim().toUpperCase(),m=$("#msg");m.textContent="";
+    const e=code.startsWith("OSIS-")?"osis":code.startsWith("MPK-")?"mpk":null;
+    if(!e)return m.textContent="Format ID salah. Contoh: OSIS-AB12CD atau MPK-AB12CD.";
+    if(cfg[e]!=="open")return m.textContent=`Pemilihan ${NAME[e]} sedang ditutup.`;
+    try{
+      const s=await getDoc(doc(db,"voters",code));
+      if(!s.exists())return m.textContent="ID tidak ditemukan. Periksa lagi penulisannya.";
+      if(s.data().used)return m.textContent="ID ini sudah dipakai untuk memilih.";
+      ballot(code,e);
+    }catch(x){m.textContent="Gagal terhubung. Periksa internet lalu coba lagi."}
+  };
+  $("#go").onclick=go;$("#code").onkeydown=e=>e.key==="Enter"&&go();
+}
+function ballot(code,e){
+  app.innerHTML=`<h2 class="big2">Pilih ${NAME[e]}</h2><p class="mut">Ketuk satu kandidat, lalu konfirmasi pilihanmu.</p>
+  <div class="grid">${list(e).map(c=>`<button class="cand" data-id="${c.id}"><div class="top"><div class="num">${c.number}</div><div class="av">${esc(c.name.trim()[0]||"?")}</div></div><div class="bd"><h3>${esc(c.name)}</h3><p>${esc(c.vision)}</p><span class="cta">Coblos nomor ${c.number}</span></div></button>`).join("")||"<p>Belum ada kandidat.</p>"}</div>
+  <p><button class="alt" id="back">Batal</button></p>`;
+  $("#back").onclick=()=>voteHome();
+  app.querySelectorAll(".cand").forEach(b=>b.onclick=()=>{
+    const c=cands.find(x=>x.id===b.dataset.id),m=document.createElement("div");m.className="modal";
+    m.innerHTML=`<div><p class="mut">Pilihanmu</p><div class="num">${c.number}</div><h3>${esc(c.name)}</h3><p>Pilihan tidak bisa diubah setelah dikirim.</p>
+    <div class="row"><button class="alt" id="n">Ganti pilihan</button><button id="y">Kirim suara</button></div></div>`;
+    document.body.append(m);$("#n").onclick=()=>m.remove();
+    $("#y").onclick=async()=>{
+      $("#y").disabled=true;
+      try{
+        await runTransaction(db,async t=>{
+          const vr=doc(db,"voters",code),v=await t.get(vr);
+          if(!v.exists()||v.data().used)throw 0;
+          t.update(vr,{used:true,usedAt:Date.now()});
+          t.update(doc(db,"candidates",c.id),{votes:increment(1)});
+        });
+        m.remove();app.innerHTML=`<div class="card done"><div class="stamp">SUARA SAH</div><h2>Suara terkirim</h2><p>Terima kasih sudah memilih. Layar kembali otomatis.</p></div>`;
+        setTimeout(()=>voteHome(),4000);
+      }catch{m.remove();voteHome("Suara gagal dikirim atau ID sudah terpakai.")}
+    };
+  });
+}
+/* ---------- LIVE (PROYEKTOR) ---------- */
+function live(){
+  app.dataset.v="";
+  const e=liveSel,L=list(e),T=total(e),max=Math.max(1,...L.map(c=>c.votes||0)),reg=cfg["total_"+e];
+  const best=Math.max(0,...L.map(c=>c.votes||0));
+  app.innerHTML=`<div class="lvtop"><div><h1><span class="dot"></span>Hitung suara langsung</h1><div class="lvs">${NAME[e]}</div></div>
+  <div class="tot"><b>${T}</b><span class="stat">suara masuk${reg?` dari ${reg} pemilih (${(T/reg*100).toFixed(1)}%)`:""} · ${cfg[e]==="open"?"pemungutan dibuka":"pemungutan ditutup"}</span></div></div>
+  ${L.map(c=>{const v=c.votes||0,ld=v>0&&v===best;return`<div class="bar${ld?" lead":""}"><div class="n">${c.number}</div>
+  <div><div class="nm">${esc(c.name)}${ld?'<span class="badge">Unggul</span>':""}</div><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div></div>
+  <div class="v">${v}<small>${T?(v/T*100).toFixed(1):"0.0"}%</small></div></div>`}).join("")}
+  <p class="stat"><a href="#live-osis">OSIS</a> | <a href="#live-mpk">MPK</a> | <a href="#" onclick="document.documentElement.requestFullscreen();return false">Layar penuh</a></p>`;
+}
+/* ---------- ADMIN ---------- */
+function admin(){
+  app.dataset.v="";
+  if(!user)return app.innerHTML=`<div class="card" style="max-width:400px;margin:6vh auto"><h2>Masuk panitia</h2>
+  <p><input id="em" type="email" placeholder="Email"></p><p><input id="pw" type="password" placeholder="Kata sandi"></p>
+  <p class="err" id="m"></p><button id="lg" style="width:100%">Masuk</button></div>`,
+  $("#lg").onclick=()=>signInWithEmailAndPassword(auth,$("#em").value,$("#pw").value).catch(()=>$("#m").textContent="Email atau kata sandi salah.");
+  app.innerHTML=`<div class="row"><h2>Panel panitia</h2><button class="alt" id="out">Keluar</button></div>
+  ${["osis","mpk"].map(e=>`<div class="card"><div class="row"><h3>${NAME[e]}</h3>
+   <span>${total(e)} suara · ${cfg[e]==="open"?"DIBUKA":"DITUTUP"}</span>
+   <button data-t="${e}">${cfg[e]==="open"?"Tutup pemilihan":"Buka pemilihan"}</button>
+   <button class="alt" data-live="${e}">Buka live view</button></div>
+   <table>${list(e).map(c=>`<tr><td>${c.number}</td><td>${esc(c.name)}</td><td>${c.votes||0}</td><td><button class="alt" data-del="${c.id}">Hapus</button></td></tr>`).join("")}</table>
+   <div class="row" style="margin-top:12px"><input id="n${e}" type="number" placeholder="No." style="max-width:80px"><input id="a${e}" placeholder="Nama kandidat"><input id="v${e}" placeholder="Visi singkat"><button data-add="${e}">Tambah</button></div></div>`).join("")}
+  <div class="card"><h3>Impor ID pemilih</h3><p class="mut">Pilih file id-osis-1000.csv dan/atau id-mpk-150.csv. Lakukan sekali saja.</p>
+  <input type="file" id="f" accept=".csv" multiple><p id="im" class="mut"></p></div>`;
+  $("#out").onclick=()=>signOut(auth);
+  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>setDoc(doc(db,"config","election"),{[b.dataset.t]:cfg[b.dataset.t]==="open"?"closed":"open"},{merge:true}));
+  app.querySelectorAll("[data-live]").forEach(b=>b.onclick=()=>open("#live-"+b.dataset.live,"_blank"));
+  app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>confirm("Hapus kandidat ini?")&&deleteDoc(doc(db,"candidates",b.dataset.del)));
+  app.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const e=b.dataset.add,n=+$("#n"+e).value,a=$("#a"+e).value.trim();
+    if(n&&a)addDoc(collection(db,"candidates"),{election:e,number:n,name:a,vision:$("#v"+e).value.trim(),votes:0})});
+  $("#f").onchange=async ev=>{
+    for(const f of ev.target.files){
+      const ids=[...(await f.text()).matchAll(/(OSIS|MPK)-[A-Z0-9]{6}/g)].map(x=>x[0]);if(!ids.length)continue;
+      const e=ids[0].startsWith("OSIS")?"osis":"mpk";
+      for(let i=0;i<ids.length;i+=400){const b=writeBatch(db);ids.slice(i,i+400).forEach(id=>b.set(doc(db,"voters",id),{used:false}));await b.commit();$("#im").textContent=`${e.toUpperCase()}: ${Math.min(i+400,ids.length)}/${ids.length} ID terunggah...`}
+      await setDoc(doc(db,"config","election"),{["total_"+e]:ids.length},{merge:true});
+      $("#im").textContent=`Selesai: ${ids.length} ID ${e.toUpperCase()} diunggah.`;
+    }
+  };
+}
+route();
+</script>
+</body>
+</html>
