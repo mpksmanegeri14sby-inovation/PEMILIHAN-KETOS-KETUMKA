@@ -4,93 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pemilihan Ketua OSIS &amp; MPK</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0b1330;--red:#e0243b;--gold:#f5b81c;--paper:#fbf6ea;--ink:#16203f;--line:#e3dac3;--ok:#1f7a4d}
+:root{--blue:#0a49a8;--sky:#09a0e8;--lime:#a9cd0c;--red:#e30613;--ink:#0c1a3b;--bg:#f2f6fc;--line:#d6e0f0}
 *{box-sizing:border-box}
-body{margin:0;color:#fff;font:16px/1.5 Figtree,system-ui,sans-serif;min-height:100vh;
-background:radial-gradient(900px 500px at 85% -10%,#2f43a355,transparent),radial-gradient(700px 400px at -10% 110%,#e0243b38,transparent),repeating-linear-gradient(135deg,#ffffff07 0 2px,transparent 2px 22px),var(--navy)}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.05}
-header{display:flex;align-items:center;gap:16px;padding:18px 32px;position:relative;border-bottom:1px solid #ffffff1f}
-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:5px;background:linear-gradient(90deg,var(--red) 0 34%,var(--gold) 34% 67%,#fff 67%)}
-header h1{font-size:22px}#sub{color:#aeb8d9}
-.logo{width:56px;height:56px;border:2px dashed var(--gold);color:var(--gold);border-radius:50%;display:grid;place-items:center;font-size:11px;overflow:hidden;flex:none}
-.logo img{width:100%;height:100%;object-fit:cover}
-main{max-width:1040px;margin:0 auto;padding:28px 24px 48px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;min-height:64vh}
-.pill{display:inline-block;border:1.5px solid var(--gold);color:var(--gold);padding:4px 14px;border-radius:99px;font-weight:600;font-size:14px}
-.big{font-size:clamp(42px,6.4vw,88px);font-weight:800;margin:18px 0}
-.hl p{font-size:19px;color:#c9d1ec;max-width:30em}
-.ticket{background:var(--paper);color:var(--ink);border-radius:10px;box-shadow:0 30px 70px #0009;transform:rotate(1.4deg)}
-.tk-top{background:var(--red);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;gap:12px;border-radius:10px 10px 0 0;position:relative}
-.tk-top b{font:800 20px Fraunces,serif;letter-spacing:.04em}
-.tk-top::before,.tk-top::after{content:"";position:absolute;bottom:-13px;width:26px;height:26px;border-radius:50%;background:var(--navy)}
-.tk-top::before{left:-13px}.tk-top::after{right:-13px}
-.tk-body{padding:30px 26px 26px;border-top:2.5px dashed var(--line);margin-top:0}
-.tk-body label{font-weight:600;display:block;margin-bottom:8px}
-.card{background:var(--paper);color:var(--ink);border-radius:10px;padding:22px;margin-bottom:18px;box-shadow:0 14px 40px #0006}
-input,select{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:6px;padding:11px 13px;width:100%}
-button{font:inherit;font-weight:700;border:0;border-radius:6px;padding:12px 20px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 4px 0 #9b1527;transition:transform .1s,box-shadow .1s}
-button:active{transform:translateY(3px);box-shadow:0 1px 0 #9b1527}
-button.alt{background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none}
-button:disabled{opacity:.6}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.idin{font:700 30px Fraunces,serif;letter-spacing:.1em;text-align:center;text-transform:uppercase}
-.err{color:var(--red);font-weight:600;min-height:1.6em}
-.ticket button{width:100%}
-.big2{font-size:clamp(32px,4.5vw,56px);margin-bottom:6px}
-.mut{color:#9aa6c9}.card .mut{color:#6b7392}.ok{color:var(--ok)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin:22px 0}
-.cand{padding:0;text-align:left;background:var(--paper);color:var(--ink);overflow:hidden;border-radius:10px;box-shadow:0 12px 0 #0004,0 20px 40px #0006;transition:transform .2s}
-.cand:hover,.cand:focus-visible{transform:translateY(-8px) rotate(-.8deg)}
-.cand .top{background:var(--red);display:flex;justify-content:space-between;align-items:flex-end;padding:16px 18px 0;overflow:hidden}
-.cand .num{font:800 120px/.8 Fraunces,serif;color:#fff;margin-bottom:-8px}
-.av{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#3a2a00;display:grid;place-items:center;font:800 30px Fraunces,serif;margin-bottom:14px}
-.cand .bd{padding:20px 18px}.cand h3{font-size:24px}.cand p{color:#4a5273;margin:8px 0 0}
-.cta{display:inline-block;margin-top:16px;background:var(--navy);color:#fff;padding:8px 16px;border-radius:99px;font-weight:700}
-.modal{position:fixed;inset:0;background:#050a1cdd;backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px}
-.modal>div{background:var(--paper);color:var(--ink);padding:30px;border-radius:10px;max-width:420px;text-align:center}
-.modal .num{font:800 96px/1 Fraunces,serif;color:var(--red)}
-.modal .mut{margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;margin:0;line-height:1.05;font-weight:800}
+#hd{display:flex;align-items:center;gap:14px;padding:12px 28px;background:#fff;border-bottom:4px solid var(--blue)}
+#hd img{height:52px;width:auto;border-radius:8px}#hd .el{margin-left:auto;height:60px}
+#hd b{display:block;font:800 20px 'Bricolage Grotesque'}#hd span{color:#5b6b8f;font-size:14px}
+body.home #hd{display:none}
+main{max-width:1040px;margin:0 auto;padding:28px 24px 56px}
+body.home main{max-width:none;padding:0}
+.split{display:grid;grid-template-columns:1.05fr .95fr;min-height:100vh}
+.side{background:var(--blue);color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;position:relative;overflow:hidden}
+.side::before{content:"";position:absolute;right:-16%;bottom:-14%;width:82%;aspect-ratio:1;background:var(--sky);clip-path:polygon(0 0,100% 0,50% 100%);opacity:.6}
+.side::after{content:"";position:absolute;right:7%;top:-5%;width:24%;aspect-ratio:1;background:var(--lime);clip-path:polygon(0 0,100% 0,50% 100%)}
+.side>*{position:relative;z-index:1}
+.sl{width:min(190px,45%);background:#fff;border-radius:20px;padding:14px}
+.side h2{font-size:clamp(36px,4.8vw,66px);margin:18px 0 14px}.side p{color:#dbe7ff;font-size:18px;max-width:28em;margin:0}
+.pill{display:inline-block;background:#ffffff26;border:1.5px solid #ffffff77;padding:4px 14px;border-radius:99px;font-weight:600;font-size:14px}
+.chips{display:flex;gap:12px;flex-wrap:wrap}.chips span{background:#fff;color:var(--ink);border-radius:14px;padding:8px 18px 8px 8px;display:flex;align-items:center;gap:10px;font-weight:700}.chips img{height:44px}
+.form{display:grid;place-items:center;padding:40px 28px}.box{width:min(440px,100%)}.box h3{font-size:32px;margin-bottom:8px}
+.mut{color:#5b6b8f}
+input,select{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:11px 13px;width:100%}
+.idin{font:800 28px 'Bricolage Grotesque',sans-serif;letter-spacing:.12em;text-align:center;text-transform:uppercase;padding:16px;border:3px solid var(--blue);border-radius:14px;margin-top:14px}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 22px;background:var(--red);color:#fff;cursor:pointer;transition:filter .15s,transform .1s}
+button:hover{filter:brightness(1.1)}button:active{transform:scale(.97)}
+button.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}button:disabled{opacity:.6}
+.box button{width:100%;font-size:18px;padding:16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.err{color:var(--red);font-weight:600;min-height:1.6em;margin:10px 0}
+.big2{font-size:clamp(32px,4.5vw,54px);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin:24px 0}
+.cand{background:#fff;border:2px solid var(--line);border-radius:18px;padding:0;text-align:left;color:var(--ink);overflow:hidden;box-shadow:0 8px 24px #0a49a81a}
+.cand:hover,.cand:focus-visible{border-color:var(--blue);transform:translateY(-5px);filter:none}
+.cand .top{background:linear-gradient(135deg,var(--blue),var(--sky));padding:22px;display:flex;justify-content:center}
+.tri{width:132px;height:120px;background:#fff;color:var(--blue);clip-path:polygon(0 0,100% 0,50% 100%);display:grid;place-items:start center;padding-top:8px;font:800 62px/1 'Bricolage Grotesque',sans-serif}
+.tri.b{background:var(--blue);color:#fff;margin:10px auto}
+.cand .bd{padding:18px 20px 22px}.cand h3{font-size:22px}.cand p{color:#52628a;margin:8px 0 14px}
+.cta{display:inline-block;background:var(--lime);color:#1b2a00;padding:9px 18px;border-radius:99px;font-weight:700}
+.modal{position:fixed;inset:0;background:#0c1a3bcc;backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px}
+.modal>div{background:#fff;padding:30px;border-radius:20px;max-width:420px;text-align:center}.modal .mut{margin:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.row>input{flex:1;min-width:120px}
-.done{max-width:480px;margin:8vh auto;text-align:center}
-.stamp{display:inline-block;border:5px solid var(--ok);color:var(--ok);font:800 34px Fraunces,serif;padding:6px 20px;border-radius:8px;transform:rotate(-7deg);margin-bottom:18px;animation:st .35s cubic-bezier(.3,1.6,.5,1)}
-@keyframes st{from{transform:rotate(-7deg) scale(3);opacity:0}}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.done{max-width:460px;margin:8vh auto;text-align:center}
+.check{width:96px;height:96px;border-radius:50%;background:var(--lime);color:#fff;font:800 56px/96px sans-serif;margin:0 auto 18px;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
 table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 6px;border-bottom:1px solid var(--line)}
-@media(max-width:760px){.hero{grid-template-columns:1fr;gap:32px}.ticket{transform:none}header{padding:14px 18px}}
+@media(max-width:800px){.split{grid-template-columns:1fr;min-height:0}.side{padding:28px 24px}#hd{padding:10px 16px}#hd .el{height:44px}}
 /* LIVE */
-body.live{overflow:auto}
+body.live{background:#071a45;color:#fff;overflow:auto}
+.live #hd{background:#0a49a8;border-color:var(--lime);color:#fff}.live #hd span{color:#cfe0ff}.live #hd img{background:#fff;padding:3px;height:7vh}.live #hd b{font-size:1.8vw}.live #hd span{font-size:1.2vw}
 .live main{max-width:none;padding:3vh 4vw}
-.live header h1{font-size:1.6vw}.live #sub{font-size:1.1vw}.live .logo{width:4vw;height:4vw}
-.live main h1{font-size:2.6vw;color:#aeb8d9;font-family:Figtree;font-weight:600}.lvs{font-size:6vw;font-weight:800}
+.live main h1{font:600 2.4vw Figtree;color:#a9b9e0}.lvs{font:800 5.5vw 'Bricolage Grotesque'}
 .lvtop{display:flex;justify-content:space-between;align-items:flex-end;gap:2vw;margin-bottom:2vh}
-.tot{text-align:right}.tot b{display:block;font:800 7vw/1 Fraunces,serif;color:var(--gold)}
+.tot{text-align:right}.tot b{display:block;font:800 7vw/1 'Bricolage Grotesque';color:var(--lime)}
 .dot{display:inline-block;width:1.1vw;height:1.1vw;border-radius:50%;background:var(--red);margin-right:.8vw;animation:pl 1.4s infinite}
 @keyframes pl{50%{opacity:.2}}
-.bar{display:grid;grid-template-columns:8vw 1fr 15vw;align-items:center;gap:2vw;margin:1.6vh 0;padding:1.6vh 2vw 1.6vh 1.4vw;background:#ffffff0f;border-left:.9vw solid var(--red);border-radius:6px}
-.bar.lead{border-color:var(--gold);background:#f5b81c1f}
-.bar .n{font:800 6.5vw/1 Fraunces,serif}.bar.lead .n{color:var(--gold)}
+.bar{display:grid;grid-template-columns:8vw 1fr 15vw;align-items:center;gap:2vw;margin:1.6vh 0;padding:1.6vh 2vw 1.6vh 1.4vw;background:#ffffff12;border-left:.9vw solid var(--sky);border-radius:10px}
+.bar.lead{border-color:var(--lime);background:#a9cd0c24}
+.bar .n{font:800 6.5vw/1 'Bricolage Grotesque'}.bar.lead .n{color:var(--lime)}
 .nm{font-size:2.6vw;font-weight:600;display:flex;gap:1vw;align-items:center}
-.badge{background:var(--gold);color:#241a00;font-size:1.2vw;padding:.3vh .9vw;border-radius:99px;font-weight:700}
-.track{height:3vh;background:#ffffff1a;border-radius:99px;margin-top:1.2vh;overflow:hidden}
-.fill{height:100%;background:var(--red);border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.lead .fill{background:linear-gradient(90deg,var(--red),var(--gold))}
-.bar .v{text-align:right;font:800 4.8vw Fraunces,serif}.bar .v small{display:block;font:600 1.5vw Figtree;color:#aeb8d9}
-.stat{font-size:1.5vw;color:#aeb8d9}.stat a{color:inherit}
-@media(prefers-reduced-motion:reduce){.fill,.dot,.stamp{transition:none;animation:none}}
+.badge{background:var(--lime);color:#1b2a00;font-size:1.2vw;padding:.3vh .9vw;border-radius:99px;font-weight:700}
+.track{height:3vh;background:#ffffff1f;border-radius:99px;margin-top:1.2vh;overflow:hidden}
+.fill{height:100%;background:var(--sky);border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.lead .fill{background:linear-gradient(90deg,var(--sky),var(--lime))}
+.bar .v{text-align:right;font:800 4.8vw 'Bricolage Grotesque'}.bar .v small{display:block;font:600 1.5vw Figtree;color:#a9b9e0}
+.stat{font-size:1.5vw;color:#a9b9e0}.stat a{color:inherit}
+@media(prefers-reduced-motion:reduce){.fill,.dot,.check{transition:none;animation:none}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo" id="logo">LOGO</div>
-  <div><h1 id="ttl">Pemilihan Ketua OSIS &amp; MPK</h1><div id="sub"></div></div>
-</header>
+<header id="hd"></header>
 <main id="app"></main>
 
 <script type="module">
 /* ====== PENGATURAN: isi bagian ini ====== */
 const SCHOOL = "SMAN 14 SURABAYA";          // nama sekolah
-const LOGO   = "";                            // isi path logo, mis. "logo.png"
+const LG = {school:"logo-sman14.jpg", osis:"logo-osis.svg", mpk:"logo-mpk.jpg"};  // file logo satu folder dengan index.html
 const YEAR   = "2027/2028";
 const firebaseConfig = {                      // dari Firebase Console > Project settings
   apiKey:"AIzaSyDTV_sGY0GcTxnvvUcuzUdReGgXfuFkHOA", authDomain:"pemilos-pemika.firebaseapp.com", projectId:"pemilos-pemika",
@@ -109,8 +101,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const list=e=>cands.filter(c=>c.election===e).sort((a,b)=>a.number-b.number);
 const total=e=>list(e).reduce((s,c)=>s+(c.votes||0),0);
 
-if(LOGO)$("#logo").innerHTML=`<img src="${LOGO}" alt="Logo">`;
-$("#sub").textContent=`${SCHOOL} · ${YEAR}`;
+const hdr=e=>$("#hd").innerHTML=`<img src="${LG.school}" alt="Logo SMAN 14"><div><b>Pemilihan ${e?NAME[e]:"OSIS & MPK"}</b><span>${SCHOOL} · ${YEAR}</span></div>${e?`<img class="el" src="${LG[e]}" alt="Logo ${e.toUpperCase()}">`:""}`;
 
 onSnapshot(collection(db,"candidates"),s=>{cands=s.docs.map(d=>({id:d.id,...d.data()}));route(true)});
 onSnapshot(doc(db,"config","election"),s=>{cfg=s.data()||{};route(true)});
@@ -127,9 +118,12 @@ function route(soft){
 /* ---------- PEMUNGUTAN SUARA ---------- */
 function voteHome(msg=""){
   app.dataset.v="1";
-  app.innerHTML=`<section class="hero"><div class="hl"><span class="pill">Pemilu sekolah ${YEAR}</span><h2 class="big">Satu suara,<br>satu masa depan.</h2><p>Pilih Ketua OSIS dan Ketua MPK pilihanmu. Rahasia, cepat, dan hanya bisa sekali.</p></div>
-  <div class="ticket"><div class="tk-top"><b>SURAT SUARA</b><span>${SCHOOL}</span></div><div class="tk-body"><label for="code">Masukkan ID pemilih dari panitia</label>
-  <input class="idin" id="code" placeholder="OSIS-XXXXXX" autocomplete="off" autofocus><p class="err" id="msg">${msg}</p><button id="go">Masuk bilik suara</button></div></div></section>`;
+  document.body.classList.add("home");
+  app.innerHTML=`<div class="split"><section class="side"><img class="sl" src="${LG.school}" alt="Logo SMAN 14 Surabaya">
+  <div><span class="pill">Pemilu sekolah ${YEAR}</span><h2>Pilih pemimpinmu,<br>suaramu menentukan.</h2><p>Pemilihan Ketua OSIS dan Ketua MPK ${SCHOOL}. Rahasia, cepat, dan hanya bisa sekali.</p></div>
+  <div class="chips"><span><img src="${LG.osis}" alt="">OSIS</span><span><img src="${LG.mpk}" alt="">MPK</span></div></section>
+  <section class="form"><div class="box"><h3>Masuk ke bilik suara</h3><p class="mut">Ketik ID pemilih yang kamu terima dari panitia.</p>
+  <input class="idin" id="code" placeholder="OSIS-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="err" id="msg">${msg}</p><button id="go">Masuk bilik suara</button></div></section></div>`;
   const go=async()=>{
     const code=$("#code").value.trim().toUpperCase(),m=$("#msg");m.textContent="";
     const e=code.startsWith("OSIS-")?"osis":code.startsWith("MPK-")?"mpk":null;
@@ -142,16 +136,17 @@ function voteHome(msg=""){
       ballot(code,e);
     }catch(x){m.textContent="Gagal terhubung. Periksa internet lalu coba lagi."}
   };
-  $("#go").onclick=go;$("#code").onkeydown=e=>e.key==="Enter"&&go();
+  $("#go").onclick=go;$("#code").addEventListener("keydown",e=>{if(e.key==="Enter")go()});$("#code").focus();
 }
 function ballot(code,e){
+  document.body.classList.remove("home");hdr(e);
   app.innerHTML=`<h2 class="big2">Pilih ${NAME[e]}</h2><p class="mut">Ketuk satu kandidat, lalu konfirmasi pilihanmu.</p>
-  <div class="grid">${list(e).map(c=>`<button class="cand" data-id="${c.id}"><div class="top"><div class="num">${c.number}</div><div class="av">${esc(c.name.trim()[0]||"?")}</div></div><div class="bd"><h3>${esc(c.name)}</h3><p>${esc(c.vision)}</p><span class="cta">Coblos nomor ${c.number}</span></div></button>`).join("")||"<p>Belum ada kandidat.</p>"}</div>
+  <div class="grid">${list(e).map(c=>`<button class="cand" data-id="${c.id}"><div class="top"><div class="tri">${c.number}</div></div><div class="bd"><h3>${esc(c.name)}</h3><p>${esc(c.vision)}</p><span class="cta">Pilih nomor ${c.number}</span></div></button>`).join("")||"<p>Belum ada kandidat.</p>"}</div>
   <p><button class="alt" id="back">Batal</button></p>`;
   $("#back").onclick=()=>voteHome();
   app.querySelectorAll(".cand").forEach(b=>b.onclick=()=>{
     const c=cands.find(x=>x.id===b.dataset.id),m=document.createElement("div");m.className="modal";
-    m.innerHTML=`<div><p class="mut">Pilihanmu</p><div class="num">${c.number}</div><h3>${esc(c.name)}</h3><p>Pilihan tidak bisa diubah setelah dikirim.</p>
+    m.innerHTML=`<div><p class="mut">Pilihanmu</p><div class="tri b">${c.number}</div><h3>${esc(c.name)}</h3><p>Pilihan tidak bisa diubah setelah dikirim.</p>
     <div class="row"><button class="alt" id="n">Ganti pilihan</button><button id="y">Kirim suara</button></div></div>`;
     document.body.append(m);$("#n").onclick=()=>m.remove();
     $("#y").onclick=async()=>{
@@ -163,7 +158,7 @@ function ballot(code,e){
           t.update(vr,{used:true,usedAt:Date.now()});
           t.update(doc(db,"candidates",c.id),{votes:increment(1)});
         });
-        m.remove();app.innerHTML=`<div class="card done"><div class="stamp">SUARA SAH</div><h2>Suara terkirim</h2><p>Terima kasih sudah memilih. Layar kembali otomatis.</p></div>`;
+        m.remove();app.innerHTML=`<div class="card done"><div class="check">✓</div><h2>Suara terkirim</h2><p>Terima kasih sudah memilih. Layar kembali otomatis.</p></div>`;
         setTimeout(()=>voteHome(),4000);
       }catch{m.remove();voteHome("Suara gagal dikirim atau ID sudah terpakai.")}
     };
@@ -171,7 +166,7 @@ function ballot(code,e){
 }
 /* ---------- LIVE (PROYEKTOR) ---------- */
 function live(){
-  app.dataset.v="";
+  app.dataset.v="";document.body.classList.remove("home");hdr(liveSel);
   const e=liveSel,L=list(e),T=total(e),max=Math.max(1,...L.map(c=>c.votes||0)),reg=cfg["total_"+e];
   const best=Math.max(0,...L.map(c=>c.votes||0));
   app.innerHTML=`<div class="lvtop"><div><h1><span class="dot"></span>Hitung suara langsung</h1><div class="lvs">${NAME[e]}</div></div>
@@ -183,6 +178,7 @@ function live(){
 }
 /* ---------- ADMIN ---------- */
 function admin(){
+  document.body.classList.remove("home");hdr();
   const key="admin-"+(user?"in":"out");
   if(app.dataset.v!==key){
     app.dataset.v=key;
@@ -191,7 +187,7 @@ function admin(){
       <p><input id="em" type="email" placeholder="Email" autocomplete="username"></p><p><input id="pw" type="password" placeholder="Kata sandi" autocomplete="current-password"></p>
       <p class="err" id="m"></p><button id="lg" style="width:100%">Masuk</button></div>`;
       const lg=()=>signInWithEmailAndPassword(auth,$("#em").value,$("#pw").value).catch(()=>$("#m").textContent="Email atau kata sandi salah.");
-      $("#lg").onclick=lg;$("#pw").onkeydown=e=>e.key==="Enter"&&lg();
+      $("#lg").onclick=lg;$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")lg()});
       return;
     }
     app.innerHTML=`<div class="row"><h2>Panel panitia</h2><button class="alt" id="out">Keluar</button></div>
