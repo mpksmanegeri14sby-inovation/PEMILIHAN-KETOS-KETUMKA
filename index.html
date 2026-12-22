@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#19466f">
+<meta name="theme-color" content="#4657a8">
 <title>Pemilihan Ketua OSIS &amp; MPK</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Source+Sans+3:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&amp;family=Source+Sans+3:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
-:root{--ink:#122d4b;--blue:#19466f;--red:#b44740;--sun:#d5b15f;--paper:#fff;--ground:#f4f6f8;--mut:#66778b;--line:#dee5eb;--shadow:0 18px 48px rgba(18,45,75,.10);--radius:20px}
+:root{--ink:#252744;--blue:#4657a8;--red:#bd4b57;--sun:#efb947;--paper:#fff;--ground:#f6f5fa;--mut:#6e7284;--line:#e4e3ec;--shadow:0 18px 48px rgba(47,47,92,.11);--radius:20px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;min-height:100vh;background:var(--ground);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif}
@@ -137,7 +137,7 @@ td.admin-actions{width:220px;text-align:left;white-space:normal}
 body.home{background:radial-gradient(ellipse at 86% 9%,rgba(213,177,95,.15),transparent 29%),linear-gradient(145deg,#fafbfd 0%,#eff3f7 72%,#f8f5ed 100%)}
 .top{border-radius:16px;box-shadow:0 8px 24px rgba(18,45,75,.065)}
 .gate>section:first-child{padding:18px 0 18px 24px;border-left:3px solid var(--sun)}
-.gate h2{max-width:740px;font-size:clamp(54px,6.8vw,96px);line-height:.96;letter-spacing:-.055em}
+.gate h2{max-width:740px;font-size:clamp(54px,6.2vw,90px);line-height:.96;letter-spacing:-.045em}
 .gate .lead{color:#53657a}
 .races{border-radius:16px;box-shadow:0 13px 32px rgba(18,45,75,.065)}
 .races li{padding-left:8px;border-left:2px solid transparent;transition:background .24s ease,border-color .24s ease,transform .24s ease}
@@ -176,6 +176,28 @@ body.home .top{animation:reveal-in .46s ease-out both}
 @media(max-width:860px){.gate>section:first-child{padding:5px 0 5px 18px}.gate h2{font-size:clamp(56px,11vw,92px)}}
 @media(max-width:560px){.gate h2{font-size:clamp(52px,14vw,76px)}.gate>section:first-child{padding-left:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Palet jewel-tone dan serif editorial untuk kesan elegan yang lebih hidup. */
+:root{--ink:#252744;--blue:#4657a8;--red:#bd4b57;--sun:#efb947;--teal:#218f8a;--coral:#de776b;--violet:#8171b8;--paper:#fff;--ground:#f6f5fa;--mut:#6e7284;--line:#e4e3ec;--shadow:0 18px 48px rgba(47,47,92,.11);--radius:20px}
+h1,h2,h3,#hd b,.gate h2,.cn{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-stretch:normal;letter-spacing:-.025em}
+body.home{background:radial-gradient(ellipse at 88% 8%,rgba(239,185,71,.22),transparent 26%),radial-gradient(ellipse at 5% 68%,rgba(33,143,138,.11),transparent 29%),linear-gradient(145deg,#faf8fd 0%,#eef1fa 62%,#fff2ed 100%)}
+#hd{border-bottom:3px solid var(--coral)}
+#hd img,.top img,.races img{border-color:var(--blue);box-shadow:0 0 0 3px rgba(239,185,71,.30),0 5px 15px rgba(47,47,92,.13)}
+.gate>section:first-child{border-left-color:var(--teal)}
+.races li:hover{background:linear-gradient(90deg,rgba(33,143,138,.10),rgba(129,113,184,.06),transparent 78%);border-left-color:var(--coral)}
+.box:before{background:linear-gradient(90deg,var(--sun) 0 25%,var(--coral) 25% 48%,var(--teal) 48% 72%,var(--blue) 72% 100%)}
+.lid{background:linear-gradient(135deg,#373b86,#267f88)}
+button:hover{background:#35468f}
+button.alt:hover,.photo-action:hover{background:#f5f1fa;border-color:var(--violet)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline-color:rgba(239,185,71,.84)}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(70,87,168,.11)}
+.cand:hover,.cand:focus-visible{border-color:var(--coral)}
+.num{background:linear-gradient(145deg,#7167b8,#4657a8)}
+.cta{color:#382f5c;background:#f1bf56;border-color:#d5a338}
+.modal{background:rgba(34,31,68,.74)}
+.fill{background:linear-gradient(180deg,#58aaa0,#3f5f9e)}
+.lead .fill{background:linear-gradient(180deg,#f2c969,#e4a64b)}
+.badge{background:#f1edfb;color:#524584}
+.photo-create{background:#f8f7fc}
 </style>
 </head>
 <body>
