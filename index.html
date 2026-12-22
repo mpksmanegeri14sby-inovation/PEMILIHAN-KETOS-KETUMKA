@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#4657a8">
+<meta name="theme-color" content="#111827">
 <title>Pemilihan Ketua OSIS &amp; MPK</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&amp;family=Source+Sans+3:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
@@ -198,6 +198,67 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(70,87,168,.11)}
 .lead .fill{background:linear-gradient(180deg,#f2c969,#e4a64b)}
 .badge{background:#f1edfb;color:#524584}
 .photo-create{background:#f8f7fc}
+:root{color-scheme:dark;--ink:#f2f5fc;--blue:#788cff;--red:#ff7b88;--sun:#ffd166;--teal:#48d1bd;--coral:#ff8a78;--violet:#ad9cff;--paper:#1a2336;--ground:#101625;--mut:#b2bfd3;--line:#35435c;--shadow:0 20px 56px rgba(0,0,0,.34)}
+body{background:var(--ground);color:var(--ink)}
+body.home{background:radial-gradient(ellipse at 88% 8%,rgba(255,209,102,.12),transparent 27%),radial-gradient(ellipse at 6% 72%,rgba(72,209,189,.10),transparent 30%),radial-gradient(ellipse at 70% 88%,rgba(173,156,255,.10),transparent 32%),linear-gradient(145deg,#101625 0%,#131d31 62%,#1a1a2c 100%)}
+#hd{background:rgba(20,29,46,.97);border-color:var(--coral);box-shadow:0 6px 24px rgba(0,0,0,.24)}
+#hd span{color:#bdc8da}
+#hd img,.top img,.races img{background:#fff;border-color:var(--blue);box-shadow:0 0 0 3px rgba(255,209,102,.24),0 5px 18px rgba(0,0,0,.3)}
+.top,.races,.box,.sheet,.card{background:var(--paper);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.top{color:#aebaff}
+.races li{border-color:var(--line)}
+.races li:hover{background:linear-gradient(90deg,rgba(72,209,189,.12),rgba(173,156,255,.10),transparent 82%);border-left-color:var(--coral)}
+.st.on{background:#173c39;color:#91f0d1;border-color:#32756b}
+.st.off{background:#273249;color:#c0cbdd;border-color:#46536a}
+.gate h2,.card h3,.sheet h2,.sheet h3{color:var(--ink)}
+.gate .lead,.box .in>p:not(.err):not(.hint){color:#c2cddd}
+.box:before{background:linear-gradient(90deg,var(--sun) 0 25%,var(--coral) 25% 48%,var(--teal) 48% 72%,var(--blue) 72% 100%)}
+.lid{background:linear-gradient(135deg,#252d68,#145c62)}
+.lid i{background:#0b1425;box-shadow:0 2px 0 rgba(255,255,255,.18)}
+input{color:var(--ink);background:#111a2b;border-color:#46546d}
+input::placeholder{color:#8998af}
+.idin{background:#111a2b}
+.sheet-h{background:linear-gradient(180deg,#222d45,#1a2336);border-color:var(--line)}
+.cand,.cand:hover,.cand:focus-visible{background:#202b40;color:var(--ink);border-color:#3b4963}
+.cand:hover,.cand:focus-visible{border-color:var(--coral);box-shadow:0 18px 38px rgba(0,0,0,.38)}
+.num{background:linear-gradient(145deg,#6e68c5,#455bd0);color:#fff}
+.cn{color:#f4f6ff}
+.vs{color:#b9c4d8}
+.cta{background:var(--sun);color:#222034;border-color:#ffe09a;box-shadow:0 5px 16px rgba(255,209,102,.18)}
+.modal{background:rgba(4,9,18,.82)}
+.modal>div{background:#1c263b;color:var(--ink);border-color:#46536b;border-top-color:var(--sun);box-shadow:0 30px 80px rgba(0,0,0,.58)}
+.hole{background:#111a2b;border-color:#43516a;color:#9aa9ff}
+.hole::after{background:#101625;border-color:var(--red)}
+.card{color:var(--ink)}
+.err{color:#ff9ca7}
+a{color:#87e5d2}
+table{color:var(--ink)}
+td{border-color:var(--line)}
+td:first-child{color:#a9b4ff}
+table th{background:#253149;border-color:var(--line);color:#c2cde0}
+.well{background:#253149;border-bottom-color:var(--blue)}
+.fill{background:linear-gradient(180deg,#57d7c2,#566ce2)}
+.lead .fill{background:linear-gradient(180deg,#ffe08a,#e9a83f)}
+.n{background:#536bea;color:#fff}
+.badge{background:#332c55;color:#d7ceff}
+.stat a{color:#aebaff}
+.candidate-photo{background:#263249;border-color:var(--line)}
+.live-photo{border-color:#f4f6ff;box-shadow:0 3px 14px rgba(0,0,0,.42)}
+.photo-create{background:#202b40;border-color:var(--line)}
+.photo-create label{color:#8fe7d3}
+.photo-action{background:#263249;color:#b8c2ff;border-color:#45536b}
+.photo-action:hover{background:#3a315c;border-color:var(--violet)}
+.photo-preview img,.admin-photo{border-color:#52617b}
+.photo-empty{color:#b2bfd3}
+button{box-shadow:0 5px 16px rgba(0,0,0,.26)}
+button:hover{background:#6276e4;box-shadow:0 9px 22px rgba(0,0,0,.34)}
+button.alt{background:#263249;color:#e4eaff;border-color:#46536b}
+button.alt:hover{background:#34304f;border-color:var(--violet)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline-color:var(--sun)}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(120,140,255,.2)}
+body.live{background:#101625}
+.live #hd{border-bottom-color:var(--sun)}
+::selection{background:rgba(120,140,255,.48);color:#fff}
 </style>
 </head>
 <body>
