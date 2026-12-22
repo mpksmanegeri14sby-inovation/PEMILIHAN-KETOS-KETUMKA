@@ -191,7 +191,7 @@ function voteHome(msg=""){
   document.body.classList.add("home");
   app.innerHTML=`<div class="top">${logo(LG.school,"Logo "+SCHOOL)}<span>${SCHOOL}</span></div>
   <div class="gate">
-    <section><h2>Satu suara,<br>satu pilihan.</h2><p class="lead">Pemilihan Ketua OSIS dan Ketua MPK tahun ajaran ${YEAR}. Suaramu rahasia dan hanya bisa dikirim sekali.</p>
+    <section><h2>OSIS-MPK,<br>SATU PILIHAN.</h2><p class="lead">Pemilihan Ketua OSIS dan Ketua MPK tahun ajaran ${YEAR}. Suaramu rahasia dan hanya bisa dikirim sekali.</p>
     <ul class="races">${["osis","mpk"].map(e=>`<li>${logo(LG[e],"Logo "+e.toUpperCase())}<b>${NAME[e]}</b><span data-st="${e}"></span></li>`).join("")}</ul></section>
     <section class="box"><div class="lid"><i></i></div><div class="in"><h3>Masuk ke bilik suara</h3><p>Ketik ID pemilih yang kamu terima dari panitia.</p>
     <input class="idin" id="code" placeholder="OSIS-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="ID pemilih">
